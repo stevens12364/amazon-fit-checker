@@ -1,0 +1,8 @@
+{
+  "extensionName": {
+    "message": "Amazon Fit Checker"
+  },
+  "extensionDescription": {
+    "message": "在 Edge 侧栏输入购物要求，用你自己的 Gemini API 密钥比对 Amazon 详情、当前选项价格和商品图，在搜索页标出匹配商品。"
+  }
+}

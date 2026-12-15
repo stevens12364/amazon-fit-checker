@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title data-i18n="Amazon Fit Checker">Amazon Fit Checker</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body class="side-panel">
+    <header class="header">
+      <div>
+        <p class="eyebrow" data-i18n="AMAZON 商品筛选">AMAZON 商品筛选</p>
+        <h1 data-i18n="帮你挑对商品">帮你挑对商品</h1>
+      </div>
+      <div class="header-controls">
+        <select id="panelLanguage" class="language-select" aria-label="界面语言" data-i18n-aria-label="界面语言">
+          <option value="zh">中文</option>
+          <option value="en">English</option>
+        </select>
+        <button id="openSettings" class="icon-button" type="button" aria-label="设置" data-i18n-aria-label="设置">⚙</button>
+      </div>
+    </header>
+
+    <div id="pageContext" class="page-context" data-i18n="正在识别当前页面…">正在识别当前页面…</div>
+    <label class="field-label" for="requirements" data-i18n="你在找什么？">你在找什么？</label>
+    <textarea id="requirements" rows="4" maxlength="1200" placeholder="例如：适合 10 岁儿童，带 USB-C 充电，价格低于 50 美元" data-i18n-placeholder="例如：适合 10 岁儿童，带 USB-C 充电，价格低于 50 美元"></textarea>
+    <div class="hint-row">
+      <span data-i18n="尽量写清楚必须满足的条件">尽量写清楚必须满足的条件</span>
+      <span id="count">0 / 1200</span>
+    </div>
+
+    <div class="actions">
+      <button id="checkResults" class="button button-primary" type="button" data-i18n="开始分析本页">开始分析本页</button>
+      <button id="checkCurrent" class="button button-primary" type="button" data-i18n="开始分析当前商品" hidden>开始分析当前商品</button>
+    </div>
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+    <button id="setupLink" type="button" class="setup-link" data-i18n="设置与数据授权" hidden>设置与数据授权</button>
+    <div id="resultSummary" class="result-summary" aria-live="polite"></div>
+    <section id="matchNavigator" class="match-navigator" aria-label="匹配候选" data-i18n-aria-label="匹配候选" hidden>
+      <div class="match-navigator-heading">
+        <strong data-i18n="匹配候选">匹配候选</strong>
+        <span id="candidateCount"></span>
+      </div>
+      <div class="candidate-controls">
+        <button id="candidatePrevious" class="button button-secondary" type="button" data-i18n="上一个">上一个</button>
+        <span id="candidatePosition" aria-live="polite"></span>
+        <button id="candidateNext" class="button button-secondary" type="button" data-i18n="下一个">下一个</button>
+      </div>
+      <div id="candidateList" class="candidate-list"></div>
+    </section>
+    <p id="pageCoverage" class="page-coverage" role="status" aria-live="polite"></p>
+    <section class="usage-panel" aria-label="本次分析用量" data-i18n-aria-label="本次分析用量">
+      <div class="usage-heading">
+        <strong data-i18n="本次分析用量">本次分析用量</strong>
+        <span id="usageRequests">API 请求 0 次</span>
+      </div>
+      <p id="usageProducts" class="usage-detail"></p>
+    <p class="usage-detail" data-i18n="每件商品最多提取 26,000 个详情文字字符。商品按编号分别判断。字符上限是插件设置，Gemini 限制按 token 计算，超出时自动分批。">每件商品最多提取 26,000 个详情文字字符。商品按编号分别判断。字符上限是插件设置，Gemini 限制按 token 计算，超出时自动分批。</p>
+      <div class="usage-grid">
+        <div class="usage-cell">
+          <span data-i18n="输入 token">输入 token</span>
+          <strong id="usageInputTokens">0</strong>
+        </div>
+        <div class="usage-cell">
+          <span data-i18n="输出 token">输出 token</span>
+          <strong id="usageOutputTokens">0</strong>
+        </div>
+        <div class="usage-cell usage-cell--wide">
+          <span data-i18n="模态拆分">模态拆分</span>
+          <strong id="usageModalities" data-i18n="文本与图片拆分将在请求返回后显示">文本与图片拆分将在请求返回后显示</strong>
+        </div>
+        <div class="usage-cell usage-cell--wide">
+          <span data-i18n="费用">费用</span>
+          <strong id="usageCost" data-i18n="费用估算暂不可用">费用估算暂不可用</strong>
+        </div>
+      </div>
+      <p id="usageNote" class="usage-note" data-i18n="显示本次筛选已成功返回的 Gemini 用量。费用为估算值，不代表账号剩余额度。">显示本次筛选已成功返回的 Gemini 用量。费用为估算值，不代表账号剩余额度。</p>
+    </section>
+    <section id="results" class="results" aria-label="判断结果" data-i18n-aria-label="判断结果"></section>
+    <p class="confidence-note"><span class="confidence-dot confidence-dot--high"></span><span data-i18n="高置信">高置信</span> <span class="confidence-dot confidence-dot--medium"></span><span data-i18n="中置信">中置信</span> <span class="confidence-dot confidence-dot--low"></span><span data-i18n="低置信">低置信</span><span data-i18n="置信度表示模型对本次判断的把握，不代表准确率保证。">。置信度表示模型对本次判断的把握，不代表准确率保证。</span></p>
+    <p class="privacy-note" data-i18n="搜索页会读取当前已加载商品的 Amazon 详情页，再把提取出的文字和最多 6 张图片发送给 Gemini。结果会保存在当前标签页。向下滚动加载新商品后，只会自动分析新 ASIN，已有结果会直接复用。">搜索页会读取当前已加载商品的 Amazon 详情页，再把提取出的文字和最多 6 张图片发送给 Gemini。结果会保存在当前标签页。向下滚动加载新商品后，只会自动分析新 ASIN，已有结果会直接复用。</p>
+    <p id="versionNote" class="version-note">Amazon Fit Checker · v1.11.0</p>
+    <script src="i18n.js"></script>
+    <script src="page-identity.js"></script>
+    <script src="usage-utils.js"></script>
+    <script src="result-utils.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

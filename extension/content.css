@@ -1,0 +1,98 @@
+.amazon-fit-checker-badge {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 0 10px;
+  padding: 9px 12px;
+  border: 1px solid transparent;
+  border-radius: 13px;
+  white-space: normal;
+  font: 800 13px/1.4 "Segoe UI", Arial, sans-serif;
+  box-shadow: 0 4px 12px rgba(54, 69, 79, .16);
+}
+
+.amazon-fit-checker-badge--yes {
+  border-color: #78d2a2;
+  background: linear-gradient(105deg, #e4fff0, #f1edff);
+  color: #12633d;
+}
+
+.amazon-fit-checker-badge--no {
+  border-color: #edaaa5;
+  background: linear-gradient(105deg, #fff0ee, #fff8ef);
+  color: #9d302b;
+}
+
+.amazon-fit-checker-badge--uncertain {
+  border-color: #e4c15a;
+  background: linear-gradient(105deg, #fff6d8, #fff0e3);
+  color: #735000;
+}
+
+.amazon-fit-checker-badge--confidence-high {
+  box-shadow: 0 0 0 2px rgba(61, 185, 119, .2), 0 5px 14px rgba(38, 139, 88, .2);
+}
+
+.amazon-fit-checker-badge--confidence-medium {
+  box-shadow: 0 0 0 2px rgba(224, 170, 37, .2), 0 5px 14px rgba(155, 113, 18, .17);
+}
+
+.amazon-fit-checker-badge--confidence-low,
+.amazon-fit-checker-badge--confidence-unknown {
+  border-style: dashed;
+  box-shadow: 0 0 0 2px rgba(214, 111, 103, .16), 0 5px 14px rgba(143, 75, 69, .12);
+}
+
+.amazon-fit-checker-match {
+  outline: 4px solid #16a765 !important;
+  outline-offset: 2px !important;
+  border: 3px solid #16a765 !important;
+  box-sizing: border-box !important;
+  border-radius: 14px !important;
+  background: linear-gradient(180deg, rgba(216, 255, 235, .92), rgba(255, 255, 255, 0) 45%) !important;
+  box-shadow: inset 0 0 0 5px rgba(22, 167, 101, .4), 0 0 0 7px rgba(255, 201, 223, .65), 0 10px 25px rgba(44, 156, 122, .42) !important;
+  position: relative;
+  z-index: 4;
+  animation: amazon-fit-checker-pop .45s ease-out both;
+}
+
+.amazon-fit-checker-no {
+  outline: 3px solid #d6534d !important;
+  outline-offset: 3px !important;
+  border: 2px solid #d6534d !important;
+  box-sizing: border-box !important;
+  border-radius: 10px !important;
+  box-shadow: inset 0 0 0 2px rgba(214, 83, 77, .14), 0 0 0 5px rgba(232, 119, 113, .2), 0 8px 20px rgba(172, 73, 67, .16) !important;
+  position: relative;
+  z-index: 2;
+}
+
+.amazon-fit-checker-uncertain {
+  outline: 3px dashed #b77900 !important;
+  outline-offset: 3px !important;
+  border: 2px dashed #b77900 !important;
+  box-sizing: border-box !important;
+  border-radius: 10px !important;
+  box-shadow: inset 0 0 0 2px rgba(183, 121, 0, .13), 0 0 0 5px rgba(255, 208, 92, .25), 0 8px 20px rgba(170, 125, 28, .16) !important;
+  position: relative;
+  z-index: 2;
+}
+
+.amazon-fit-checker-focused {
+  outline: 6px solid #8d5cf6 !important;
+  outline-offset: 5px !important;
+  border-radius: 14px !important;
+  box-shadow: 0 0 0 10px rgba(141, 92, 246, .2), 0 12px 32px rgba(86, 57, 150, .3) !important;
+  position: relative;
+  z-index: 3;
+  animation: amazon-fit-checker-focus 1s ease-in-out 2;
+}
+
+@keyframes amazon-fit-checker-pop {
+  from { transform: scale(.99); filter: saturate(.75); }
+  to { transform: scale(1); filter: saturate(1); }
+}
+
+@keyframes amazon-fit-checker-focus {
+  50% { outline-color: #d65ca8; box-shadow: 0 0 0 14px rgba(214, 92, 168, .2), 0 12px 32px rgba(86, 57, 150, .3); }
+}

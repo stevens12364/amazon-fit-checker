@@ -1,0 +1,8 @@
+{
+  "extensionName": {
+    "message": "Amazon Fit Checker"
+  },
+  "extensionDescription": {
+    "message": "Compare Amazon product details, selected prices and images with your criteria in the Edge sidebar. Requires your Gemini API key."
+  }
+}

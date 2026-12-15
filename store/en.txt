@@ -1,0 +1,5 @@
+Shopping for a three-seat sofa at least two meters wide and under $2,000? Write the criteria once in the Edge sidebar. Amazon Fit Checker compares the products loaded on a supported Amazon search page or checks the selected option on a single product page.
+
+The extension reads product details, the current offer when available, selected options, ratings and up to six gallery images. It marks product cards and lets you move between likely matches. View match probabilities, model confidence and reported usage. With the sidebar open, new products loaded on the same results page can be checked automatically while previous results are reused.
+
+Requires your own Google Gemini API key with access to Gemini Decision. After you opt in, the extension sends your requirements and product text and images directly to Google using your key. API charges may apply. Settings let you withdraw consent and clear local history or your key. Check the actual variant and offer before purchasing: estimates may be wrong, and some pages may be unavailable. Independent extension, not endorsed by Amazon, Google or Microsoft.
